@@ -1,0 +1,79 @@
+@page "/contact"
+@page "/"
+@rendermode InteractiveServer
+
+<div class="container mt-5 shadow p-4 rounded bg-light" style="max-width: 600px;">
+    <h2 class="text-center mb-4">Customer Contact Form</h2>
+
+    <EditForm Model="@contactModel" OnValidSubmit="HandleSubmit">
+        <DataAnnotationsValidator />
+
+        <div class="mb-3">
+            <label class="form-label">Full Name *</label>
+            <InputText @bind-Value="contactModel.FullName" class="form-control" placeholder="Nguyễn Văn A" />
+            <ValidationMessage For="@(() => contactModel.FullName)" class="text-danger" />
+        </div>
+
+    
+        <div class=" mb-3">
+            <label class="form-label">Email *</label>
+            <InputText @bind-Value="contactModel.Email" class="form-control" />
+            <ValidationMessage For="@(() => contactModel.Email)" class="text-danger" />
+        </div>
+    
+        <div class=" mb-3">
+            <label class="form-label">Phone Number *</label>
+            <InputText @bind-Value="contactModel.PhoneNumber" class="form-control" />
+            <ValidationMessage For="@(() => contactModel.PhoneNumber)" class="text-danger" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            <InputText @bind-Value="contactModel.Address" class="form-control" />
+            <ValidationMessage For="@(() => contactModel.Address)" class="text-danger" />
+        </div>
+        <div class="mb-3">
+                    <label class="form-label">Message*</label>
+                    <InputTextArea @bind-Value="contactModel.Message" class="form-control" rows="3" />
+                    <ValidationMessage For="@(() => contactModel.Message)" class="text-danger" />
+                </div>
+        <div class="mb-3">
+            <label class="form-label">Select Service *</label>
+            <InputSelect @bind-Value="contactModel.SelectedService" class="form-select">
+                <option value="">Choose...</option>
+                <option value="Tuvan">Website</option>
+                <option value="Baoduong">AI</option>
+                <option value="Traigiam">Big Data</option>
+            </InputSelect>
+            <ValidationMessage For="@(() => contactModel.SelectedService)" class="text-danger" />
+        </div>
+
+        <div class="mb-3 form-check">
+            <InputCheckbox @bind-Value="contactModel.IsAgreed" class="form-check-input" id="termsCheck" />
+            <label class="form-check-label" for="termsCheck">I agree to the terms and conditions</label>
+            <br />
+            <ValidationMessage For="@(() => contactModel.IsAgreed)" class="text-danger" />
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Submit</button>
+    </EditForm>
+
+    @if (isSuccess)
+    {
+        <div class="alert alert-success mt-3 text-center">
+            Succed
+        </div>
+    }
+</div>
+
+@code {
+    private CustomerContact contactModel = new();
+    private bool isSuccess = false;
+
+    private void HandleSubmit()
+    {
+        isSuccess = true;
+        
+        Console.WriteLine($"Khách hàng {contactModel.FullName} đã gửi tin nhắn.");
+    }
+}

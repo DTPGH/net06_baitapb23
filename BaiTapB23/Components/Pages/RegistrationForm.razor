@@ -1,0 +1,86 @@
+@page "/register-course"
+@rendermode InteractiveServer
+
+<div class="container mt-5 shadow-lg p-4 rounded bg-white" style="max-width: 700px; border-top: 5px solid #007bff;">
+    <h2 class="text-primary text-center mb-4">Course Registration Form</h2>
+
+    <EditForm Model="@regModel" OnValidSubmit="HandleSubmit">
+        <DataAnnotationsValidator />
+ 
+       
+        <div class=" mb-3">
+            <label class="form-label fw-bold">Full Name*</label>
+            <InputText @bind-Value="regModel.FullName" class="form-control" />
+            <ValidationMessage For="@(() => regModel.FullName)" class="text-danger" />
+        </div>
+        <div class=" mb-3">
+            <label class="form-label fw-bold">Email</label>
+            <InputText @bind-Value="regModel.Email" class="form-control" />
+            <ValidationMessage For="@(() => regModel.Email)" class="text-danger" />
+        </div>
+        
+         <div class=" mb-3">
+            <label class="form-label">Phone Number *</label>
+            <InputText @bind-Value="regModel.PhoneNumber" class="form-control" />
+            <ValidationMessage For="@(() => regModel.PhoneNumber)" class="text-danger" />
+        </div>
+
+       
+        <div class=" mb-3">
+            <label class="form-label fw-bold">SelectedCourse</label>
+            <InputSelect @bind-Value="regModel.SelectedCourse" class="form-select">
+                <option value="">-- Choose --</option>
+                <option value="Blazor">AI</option>
+                <option value="WebAPI">ASP.NET Core Web API</option>
+                <option value="MAUI">Mobile App Flutter</option>
+            </InputSelect>
+            <ValidationMessage For="@(() => regModel.SelectedCourse)" class="text-danger" />
+        </div>
+        
+    
+
+        <div class="mb-3">
+            <label class="form-label fw-bold d-block">Study mode</label>
+            <InputRadioGroup @bind-Value="regModel.LearningMode">
+                <div class="form-check form-check-inline">
+                    <InputRadio Value='@("Online")' class="form-check-input" id="online" />
+                    <label class="form-check-label" for="online">Online</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <InputRadio Value='@("Offline")' class="form-check-input" id="offline" />
+                    <label class="form-check-label" for="offline">Offline</label>
+                </div>
+            </InputRadioGroup>
+            <ValidationMessage For="@(() => regModel.LearningMode)" class="text-danger" />
+        </div>
+
+        <div class=" mb-3">
+            <label class="form-label fw-bold">Preffered start date</label>
+            <InputDate @bind-Value="regModel.StartDate" class="form-control" />
+            <ValidationMessage For="@(() => regModel.StartDate)" class="text-danger" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Comment or note</label>
+            <InputTextArea @bind-Value="regModel.Notes" class="form-control" rows="3" placeholder="Enter any addition information?" />
+        </div>
+
+        <div class="mb-4 form-check">
+            <InputCheckbox @bind-Value="regModel.IsAgreed" class="form-check-input" id="agree" />
+            <label class="form-check-label" for="agree">I agree to the terms and conditions</label>
+            <ValidationMessage For="@(() => regModel.IsAgreed)" class="text-danger" />
+        </div>
+
+        <button type="submit" class="btn btn-info w-100 py-2">Submit</button>
+    </EditForm>
+</div>
+
+@code {
+    private CourseRegistration regModel = new();
+
+    private void HandleSubmit()
+    {
+        // Xử lý khi dữ liệu hợp lệ
+        Console.WriteLine("Đăng ký thành công!");
+    }
+}
